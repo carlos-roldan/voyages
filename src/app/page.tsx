@@ -1,65 +1,120 @@
-import Image from "next/image";
+import Nav from "@/components/Nav";
+import HeroSection from "@/components/HeroSection";
+import CruiseCard, { CruiseCardProps } from "@/components/CruiseCard";
+import AIAssistant from "@/components/AIAssistant";
+import Footer from "@/components/Footer";
+
+const FEATURED_CRUISES: CruiseCardProps[] = [
+  {
+    destination: "Greek Isles & Santorini Discovery",
+    region: "Mediterranean, Europe",
+    duration: "10 nights",
+    price: 1899,
+    rating: 4.9,
+    reviewCount: 312,
+    badge: "Featured",
+    imageSrc: "https://images.unsplash.com/photo-1533105079780-92b9be482077?w=800",
+    imageAlt: "Santorini, Greece",
+  },
+  {
+    destination: "Caribbean Highlights: Jamaica & Cozumel",
+    region: "Western Caribbean",
+    duration: "7 nights",
+    price: 1199,
+    rating: 4.7,
+    reviewCount: 528,
+    badge: "Best Value",
+    imageSrc: "https://images.unsplash.com/photo-1548574505-5e239809ee19?w=800",
+    imageAlt: "Caribbean beach",
+  },
+  {
+    destination: "Alaska Wilderness Expedition",
+    region: "Pacific Northwest, USA",
+    duration: "14 nights",
+    price: 3299,
+    rating: 4.8,
+    reviewCount: 195,
+    badge: "New",
+    imageSrc: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800",
+    imageAlt: "Alaska glacier wilderness",
+  },
+  {
+    destination: "Norwegian Fjords & Northern Lights",
+    region: "Scandinavia, Europe",
+    duration: "12 nights",
+    price: 2799,
+    rating: 4.9,
+    reviewCount: 147,
+    imageSrc: "https://images.unsplash.com/photo-1601439678777-b2b3c56fa627?w=800",
+    imageAlt: "Norwegian fjord",
+  },
+  {
+    destination: "Bali & Southeast Asia Discovery",
+    region: "Asia Pacific",
+    duration: "15 nights",
+    price: 2499,
+    rating: 4.6,
+    reviewCount: 284,
+    imageSrc: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800",
+    imageAlt: "Bali, Indonesia",
+  },
+  {
+    destination: "Transatlantic: Lisbon to New York",
+    region: "Atlantic Crossing",
+    duration: "18 nights",
+    price: 4199,
+    rating: 4.8,
+    reviewCount: 93,
+    badge: "Luxury",
+    imageSrc: "https://images.unsplash.com/photo-1505118380757-91f5f5632de0?w=800",
+    imageAlt: "Lisbon, Portugal",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+    <div className="min-h-screen bg-white text-slate-900">
+      <Nav />
+      <main>
+        <HeroSection />
+
+        {/* Featured Cruises */}
+        <section id="cruises" className="py-20">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
+            <div className="mb-10 flex items-end justify-between">
+              <div>
+                <p className="mb-1 text-sm font-medium uppercase tracking-wider text-sky-500">
+                  Handpicked for You
+                </p>
+                <h2 className="text-3xl font-bold text-slate-900 sm:text-4xl">
+                  Featured Cruises
+                </h2>
+              </div>
+              <a
+                href="#"
+                className="hidden text-sm font-medium text-sky-500 hover:text-sky-600 sm:block"
+              >
+                View all →
+              </a>
+            </div>
+
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {FEATURED_CRUISES.map((cruise) => (
+                <CruiseCard key={cruise.destination} {...cruise} />
+              ))}
+            </div>
+
+            <div className="mt-8 text-center sm:hidden">
+              <a href="#" className="text-sm font-medium text-sky-500">
+                View all cruises →
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <AIAssistant />
       </main>
+      <Footer />
     </div>
   );
 }
